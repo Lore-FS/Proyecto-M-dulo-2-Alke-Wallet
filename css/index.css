@@ -1,0 +1,184 @@
+/*ICONOS SON DESCARGADOS DESDE GOOGLE FONTS 
+https://fonts.google.com/icons?icon.size=24&icon.color=%23EA33F7*/
+
+/*LOGO ALKE WALLET ES GENERADO POR CHAT GPT, DANDOLE LA PALETA DE COLORES*/
+
+/* Estilos generales MOBILE FIRST */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: rgba(2, 8, 23, 1);
+    color: white;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.contenedor-wallet {
+    max-width: 400px;
+    min-height: 100vh;
+}
+
+.wallet-header img {
+    width: 120px;
+}
+
+h1 {
+    font-size: 29px;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+.wallet-footer {
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* Tarjeta */
+.tarjeta {
+    background-color: rgba(8, 24, 46, 0.92);
+    border: 1px solid rgba(96, 165, 250, 1);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 0 30px rgba(37, 99, 235, 0.25);
+}
+
+.titulo-descripcion-alke {
+    font-size: 18px;
+    color: rgba(135, 206, 235, 1);
+}
+
+.descripcion-alke {
+    font-size: 14px;
+    text-align: justify;
+}
+
+/* Navbar */
+.navbar-alke {
+    background-color: rgba(2, 8, 23, 1);
+    border: 1px solid rgba(96, 165, 250, 1);
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.25);
+    margin-top: auto;
+}
+
+.navbar-brand,
+.nav-link {
+    color: whitesmoke !important;
+}
+
+.navbar-brand {
+    font-size: 13px;
+    letter-spacing: 1px;
+    opacity: 0.85;
+}
+
+.nav-link {
+    color: white !important;
+    text-align: center;
+    border-radius: 12px;
+    padding: 8px 10px;
+}
+
+.nav-link span {
+    font-size: 12px;
+}
+
+.nav-link:hover,
+.navbar-brand:hover {
+    color: whitesmoke !important;
+    text-shadow: 0 0 30px whitesmoke;
+    text-decoration: none;
+}
+
+.nav-link img {
+    transition: transform 0.3s ease;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    margin-bottom: 4px;
+}
+
+.nav-link:hover img {
+    transform: scale(1.15);
+}
+
+/* Breakpoints */
+@media (min-width: 568px) {
+    .contenedor-wallet {
+        max-width: 500px;
+    }
+
+    h1 {
+        font-size: 31px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+}
+
+@media (min-width: 768px) {
+    .contenedor-wallet {
+        max-width: 600px;
+    }
+
+    .wallet-header img {
+        width: 150px;
+    }
+
+    .tarjeta {
+        padding: 30px;
+    }
+
+    h1 {
+        font-size: 35px;
+    }
+
+    h2 {
+        font-size: 27px;
+    }
+
+    legend {
+        font-size: 18px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .contenedor-wallet {
+        max-width: 800px;
+    }
+
+    .navbar-nav {
+        width: auto;
+        justify-content: flex-end;
+    }
+
+    .nav-link {
+        min-width: 90px;
+    }
+
+    .wallet-header img {
+        width: 170px;
+    }
+
+    .tarjeta {
+        padding: 40px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    h2 {
+        font-size: 29px;
+    }
+
+    legend {
+        font-size: 19px;
+    }
+}

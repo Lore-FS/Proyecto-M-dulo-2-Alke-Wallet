@@ -1,0 +1,29 @@
+<svg width="388" height="455" viewBox="62 45 388 455" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="blueGradient" x1="96" y1="416" x2="416" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0EA5E9"/>
+      <stop offset="0.45" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <filter id="glow" x="40" y="40" width="432" height="432" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.145 0 0 0 0 0.388 0 0 0 0 0.922 0 0 0 0.55 0"/>
+      <feBlend in="SourceGraphic" mode="normal"/>
+    </filter>
+  </defs>
+
+  <rect x="62" y="45" width="388" height="455" rx="70" fill="#020817"/>
+
+  <g filter="url(#glow)">
+    <path d="M256 82L88 398H160L256 210L352 398H424L256 82Z" fill="url(#blueGradient)"/>
+    <path d="M256 262L198 398H270L307 314L344 398H416L340 262H256Z" fill="#38BDF8" fill-opacity="0.95"/>
+    <path d="M172 398L256 210L340 398H292L256 309L220 398H172Z" fill="#020817" fill-opacity="0.92"/>
+  </g>
+
+  <text x="256" y="444" text-anchor="middle" font-family="Montserrat, Poppins, Arial, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF" letter-spacing="4">
+    ALKE
+  </text>
+  <text x="256" y="482" text-anchor="middle" font-family="Montserrat, Poppins, Arial, sans-serif" font-size="24" font-weight="500" fill="#93C5FD" letter-spacing="8">
+    WALLET
+  </text>
+</svg>

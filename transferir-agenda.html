@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transferencias Alke Wallet desde Agenda de Contactos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./css/transferir-agenda.css">
+
+</head>
+
+<body>
+    <main class="contenedor-wallet container d-flex flex-column gap-3 py-4">
+        <header class="wallet-header text-center">
+            <img src="./img/alke-wallet-logo.svg" width="120px" alt="Alke Wallet logo">
+            <h1>Transferir</h1>
+        </header>
+
+        <section class="tarjeta">
+            <form id="formulario_transferencia" action="/procesar-formulario" method="post"
+                class="d-flex flex-column gap-3">
+                <legend><strong>Contacto en Agenda Alke</strong> </legend>
+
+                <div class="campo-form">
+                    <label for="agenda" class="form-label">Agenda Alke Wallet:</label>
+                    <select id="agenda" class="form-select input-icono icono-buscar-contacto" required>
+                        <option value="">Seleccione manualmente el Contacto</option>
+                        <option
+                            value="Laura López | 13234566-3 | hola@gmail.com | Banco Falabella | Cuenta Ahorro | 4553333367">
+                            Laura López | 13234566-3 | hola@gmail.com | Banco Falabella | Cuenta Ahorro | 4553333367
+                        </option>
+                        <option
+                            value="María Jiménez | 8234566-3 | chao@gmail.com | Banco Estado |                  Cuenta Corriente | 23411111">
+                            María Jiménez | 8234566-3 | chao@gmail.com | Banco Estado | Cuenta Corriente | 23411111
+                        </option>
+                        <option value="Pedro
+                            Gonzalez | 21234566-3 | gato@hotmail.com | Banco de Chile | Cuenta Vista | 234556667">Pedro
+                            Gonzalez | 21234566-3 | gato@hotmail.com | Banco de Chile | Cuenta Vista | 234556667
+                        </option>
+                    </select>
+                </div>
+
+                <div class="campo-form">
+                    <label for="transferencia" class="form-label">Ingrese el monto que desea transferir:</label>
+                    <input type="number" min="1000" max="10000000" id="transferencia" placeholder="Monto en CLP"
+                        class="form-control input-icono icono-monto" required>
+                </div>
+
+                <div class="campo-form">
+                    <label for="mensaje" class="form-label">Mensaje (opcional):</label>
+                    <textarea rows="3" type="text" id="mensaje" placeholder="Escriba su mensaje"
+                        class="form-control input-icono icono-mensaje"></textarea>
+                </div>
+
+                <button type="submit" class="btn estilo-botones">Transferir</button>
+
+            </form>
+        </section>
+
+        <div id="mensaje_error" class="container"></div>
+        <div id="mensaje_redirigir_menu" class="container"></div>
+        <div id="mensaje_redirigir_mov" class="container"></div>
+        <div id="mensaje_redirigir_transf_nuevo" class="container"></div>
+        <div id="mensaje_redirigir_depositar" class="container"></div>
+        <div id="mensaje_redirigir_logout" class="container"></div>
+
+        <nav class="navbar navbar-expand-sm navbar-dark navbar-alke mt-auto">
+            <div class="container-fluid">
+
+                <a id="link_menu" class="navbar-brand d-flex align-items-center gap-2" href="menu.html">
+                    <img src="./img/alke-wallet-logo.svg" width="40" alt="Alke Wallet">
+                    MENÚ
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarAlke">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarAlke">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a id="link_mov"
+                                class="nav-link d-flex flex-column align-items-center gap-2"
+                                href="movimientos.html"><img src="./img/icono-mov-blanco.png" width="24px"
+                                    alt="Icono Movimientos"><span>Movimientos</span></a></li>
+                        <li class="nav-item"><a id="link_transf_nuevo"
+                                class="nav-link d-flex flex-column align-items-center gap-2"
+                                href="transferir-nuevo.html"><img src="./img/icono-transferir-blanco.png" width="24px"
+                                    alt="Icono Transferir Nuevo"><span>Transferir</span></a></li>
+                        <li class="nav-item"><a id="link_depositar"
+                                class="nav-link d-flex flex-column align-items-center gap-2" href="depositar.html"><img
+                                    src="./img/icono-depositar-blanco.png" width="24px"
+                                    alt="Icono Depositar"><span>Depositar</span></a></li>
+                        <li class="nav-item"><a id="link_logout"
+                                class="nav-link d-flex flex-column align-items-center gap-2" href="index.html"><img
+                                    src="./img/icono-logout-blanco.png" width="24px"
+                                    alt="Icono Cerrar Sesión"><span>Logout</span></a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+
+        <footer class="wallet-footer text-center">
+            <p>&copy; 2026. Alke Wallet. <br>Todos los derechos reservados.</p>
+        </footer>
+
+        <!-- modal transferencia desde agenda exitosa -->
+        <div class="modal fade" id="modal-transferencia-exitosa" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content modal-alke">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="titulo-modal-transferencia">
+                            Confirmación de Transferencia Exitosa
+                        </h5>
+                        <button type="button" class="btn-close btn-close-navyblue" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <p>Transferencia realizada con éxito: $<span id="transferencia_exitosa"></span> CLP.</p>
+                        <p>Su nuevo saldo es: $<span id="nuevo_saldo_con_transferencia"></span> CLP.</p>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button id="btn_modal_confirmar_deposito" type="button" class="btn estilo-botones-aceptar"
+                            data-bs-dismiss="modal">
+                            Aceptar
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- modal error: transferencia desde agenda no realizada -->
+        <div class="modal fade" id="modal-transferencia-error" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content modal-alke">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="titulo-modal-transferencia-error">
+                            Atención: Transferencia NO realizada
+                        </h5>
+                        <button type="button" class="btn-close btn-close-navyblue" data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <p>Su Transferencia por: $<span id="transferencia_cancelada"></span> CLP no fue exitosa. Por favor, intente nuevamente.</p>
+                        <p>El monto de la transferencia no puede exceder su saldo disponible y su saldo actual es de $<span id="saldo_actual_transf_cancelada"></span> CLP.</p>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button id="btn_modal_eror_transferencia" type="button" class="btn estilo-botones-cancelar"
+                            data-bs-dismiss="modal">
+                            Aceptar
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="./js/transferir-agenda.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Nuevo Usuario Alke Wallet</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./css/registro.css">
+</head>
+
+<body>
+
+    <main class="contenedor-wallet container d-flex flex-column gap-3 py-4">
+        <header class="wallet-header text-center">
+            <img src="./img/alke-wallet-logo.svg" width="120px" alt="Alke Wallet logo">
+            <h1>Registro Nuevo Usuario</h1>
+        </header>
+
+        <section class="tarjeta">
+            <form id="formulario_registro" action="/procesar-formulario" method="post" class="row g-3">
+                <legend><strong>Datos Personales</strong> </legend>
+                <div class="col-12">
+                    <label for="nombre_completo" class="form-label">Nombre:</label>
+                    <input type="text" id="nombre_completo" class="form-control input-icono icono-nombre-completo"
+                        placeholder="Ingrese su Nombre Completo" required>
+                </div>
+
+                <div class="col-12">
+                    <label for="rut" class="form-label">RUT:</label>
+                    <input type="text" id="rut" class="form-control input-icono icono-rut"
+                        placeholder="Ingrese su RUT sin puntos y con guión" minlength="9" maxlength="10" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="fecha" class="form-label">Fecha de Nacimiento:</label>
+                    <input type="date" id="fecha" class="form-control input-icono icono-calendario" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="celular" class="form-label">Celular:</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><img src="img/icono-celular-oscuro.png" width="15px"
+                                height="15px" alt="Icono celular"> +56 9</span>
+                        <input type="text" class="form-control" id="celular" placeholder="XXXX XXXX" minlength="8"
+                            maxlength="8" required>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label for="correo" class="form-label">Correo electrónico:</label>
+                    <input type="email" id="correo" class="form-control input-icono icono-correo"
+                        placeholder="ejemplo@dominio.com" required>
+                </div>
+
+                <div class="col-12">
+                    <label for="situacion" class="form-label">Situación Laboral:</label>
+                    <select id="situacion" class="form-select input-icono icono-situacion-laboral" required>
+                        <option value="">Seleccione su situación laboral</option>
+                        <option value="Empleado">Empleado</option>
+                        <option value="Independiente">Independiente</option>
+                        <option value="Jubilado">Jubilado</option>
+                        <option value="Empresario">Empresario</option>
+                        <option value="Universitario">Universitario/Técnico</option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <label for="contrasena" class="form-label">Contraseña:</label>
+                    <input type="password" id="contrasena" class="form-control input-icono icono-contrasena"
+                        placeholder="Introduzca contraseña de 8 caracteres" minlength="8" maxlength="8" required>
+                </div>
+
+                <div class="col-12 text-center">
+                    <button type="submit" class="btn estilo-botones">Registrarse</button>
+                </div>
+
+            </form>
+        </section>
+
+        <div id="mensaje_error" class="container"></div>
+        <div id="mensaje_redirigir_login" class="container"></div>
+        <div id="mensaje_redirigir_home" class="container"></div>
+
+        <nav class="navbar navbar-expand-sm navbar-dark navbar-alke mt-auto">
+            <div class="container-fluid">
+
+                <a id="link_menu" class="navbar-brand d-flex align-items-center gap-2" href="registro.html">
+                    <img src="./img/alke-wallet-logo.svg" width="40" alt="Alke Wallet">
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarAlke">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarAlke">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a id="link_login"
+                                class="nav-link d-flex flex-column align-items-center gap-2" href="#"><img
+                                    src="./img/icono-login-blanco.png" width="24px"
+                                    alt="Icono Iniciar Sesión"><span>Iniciar Sesión</span></a>
+                        </li>
+                        <li class="nav-item"><a id="link_home"
+                                class="nav-link d-flex flex-column align-items-center gap-2" href="index.html"><img
+                                    src="./img/icono-home-blanco.png" width="24px"
+                                    alt="Icono Home"><span>Home</span></a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+
+        <footer class="wallet-footer text-center">
+            <p>&copy; 2026. Alke Wallet. <br>Todos los derechos reservados.</p>
+        </footer>
+
+        <!-- modal error: no completó todos los campos del registro de usuario en alke -->
+        <div class="modal fade" id="modal-error-registro-incompleto" tabindex="-1" data-bs-backdrop="static"
+            data-bs-keyboard="false" aria-labelledby="titulo-modal-registro-incompleto" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content modal-alke">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="titulo_modal_registro_error">
+                            Atención: NO se ha realizado el Registro de Usuario
+                        </h5>
+                        <button type="button" class="btn-close btn-close-navyblue" data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <p>
+                            Por favor, es necesario que complete todos los campos requeridos para concluir su Registro en Alke Wallet. Intente
+                            nuevamente.
+                        </p>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn estilo-botones-cancelar" data-bs-dismiss="modal"
+                            form="formulario_registro">
+                            Aceptar
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- modal acepta terminos y condiciones de usuario en alke -->
+        <div class="modal fade" id="modal-confirmar-registro" tabindex="-1" data-bs-backdrop="static"
+            data-bs-keyboard="false" aria-labelledby="titulo-modal-registro" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content modal-alke">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="titulo-modal-registro">
+                            Términos y Condiciones de Alke
+                        </h5>
+                        <!-- <button type="button" class="btn-close btn-close-navyblue" data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button> -->
+                    </div>
+
+                    <div class="modal-body">
+                        <p>
+                            Al crear una cuenta en Alke Wallet, el usuario declara que la información proporcionada es
+                            verídica, completa y actualizada.
+                        </p>
+
+                        <p>
+                            El usuario será responsable del uso adecuado de su cuenta, contraseña y operaciones
+                            realizadas dentro de la plataforma.
+                        </p>
+
+                        <p>
+                            Alke Wallet podrá solicitar información adicional para proteger la seguridad de la cuenta y
+                            prevenir el uso indebido del servicio.
+                        </p>
+
+                        <p>
+                            Las transferencias y depósitos realizados mediante la plataforma deberán ser revisados por
+                            el usuario antes de su confirmación.
+                        </p>
+
+                        <p>
+                            Al aceptar estos términos, el usuario autoriza el uso de sus datos únicamente para fines
+                            relacionados con el funcionamiento de la billetera digital.
+                        </p>
+
+                        <p>
+                            Si no está de acuerdo con estos términos y condiciones no podrá crear su cuenta de usuario
+                            en Alke Wallet.
+                        </p>
+
+                        <p>¿Confirma Ud. que acepta los Términos y Condiciones de Alke Wallet, necesarios para proceder
+                            a crear su Cuenta de Usuario?
+                        </p>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button id="btn_no_acepto_terminos" type="button" class="btn estilo-botones-cancelar"
+                            data-bs-dismiss="modal">
+                            No Acepto
+                        </button>
+
+                        <button id="btn_acepto_terminos" type="button" class="btn estilo-botones-aceptar"
+                            data-bs-dismiss="modal">
+                            Acepto
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- modal error de registro de usuario en alke: NO aceptó términos-->
+        <div class="modal fade" id="modal-error-registro" tabindex="-1" data-bs-backdrop="static"
+            data-bs-keyboard="false" aria-labelledby="titulo-modal-registro" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content modal-alke">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="titulo-modal-registro_error">
+                            Atención: NO se ha realizado el Registro de Usuario
+                        </h5>
+                        <button type="button" class="btn-close btn-close-navyblue" data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <p>
+                            Si desea crear su Cuenta en Alke Wallet, es necesario Aceptar nuestros Términos y Condiciones.
+                        </p>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn estilo-botones-cancelar" data-bs-dismiss="modal"
+                            form="formulario_registro">
+                            Aceptar
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="./js/registro.js"></script>
+
+</body>
+
+</html>
